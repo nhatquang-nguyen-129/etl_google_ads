@@ -42,6 +42,8 @@ select
     campaign.`group`
 
 from {{ ref('stg_campaign_insights') }} insights
-left join `{{ target.project }}.{{ var('company') }}_dataset_google_api_raw.{{ var('company') }}_table_google_{{ var('department') }}_{{ var('account') }}_campaign_metadata` campaign
-    on insights.customer_id = campaign.customer_id
+left join {{ ref('stg_campaign_metadata') }} campaign
+    on insights.department  = campaign.department
+   and insights.account     = campaign.account
+   and insights.customer_id = campaign.customer_id
    and insights.campaign_id = campaign.campaign_id
