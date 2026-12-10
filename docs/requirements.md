@@ -12,7 +12,7 @@
 
 - Multiple Python versions can and should coexist on the same machine, especially for local development.
 
-- Explicitly choose the correct Python interpreter if multiple versions was installed
+- Explicitly choose the correct Python interpreter if multiple versions were installed
 
 - Create a Python virtual environment using Python 3.13 interpreter when run from the root folder
 ```bash
@@ -37,7 +37,7 @@ python --version
 
 - Multiple Python versions can and should coexist on the same machine, especially for local development.
 
-- Explicitly choose the correct Python interpreter if multiple versions was installed
+- Explicitly choose the correct Python interpreter if multiple versions were installed
 
 - Install Python 3.13.x on MacOS with Homebrew
 ```bash
@@ -84,6 +84,10 @@ which python
 ## Use pip-tools to render exact libraries version
 
 - Edit `base.in` to change dependencies instead `.txt` files manually to avoid conflict
+
+- Every direct dependency in `base.in` is pinned with `==` (including `dbt-core`) so each Docker build resolves the same direct versions; `base.txt` is not committed and transitive dependencies may still change within allowed ranges
+
+- `google-ads` decides the Google Ads API version (`31.0.0` uses API `v24`); upgrade it before Google sunsets that API version and re-check GAQL fields and error codes in the extract files
 
 - Install `pip-tools` with pip
 ```bash

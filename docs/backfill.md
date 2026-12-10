@@ -10,7 +10,9 @@
 
 - Primarily designed to run in **local environment** for controlled historical reprocessing
 
-- Accept `start_date` and `end_date` via argparse for flexible time-based backfill execution
+- Accept `start_date` and `end_date` in `YYYY-MM-DD` format via argparse for flexible time-based backfill execution
+
+- Run from the repository root with `python -m backfill.backfill_google_ads`
 
 ---
 
@@ -32,7 +34,7 @@ python -m backfill.backfill_google_ads --start_date=YYYY-MM-DD --end_date=YYYY-M
 
 ---
 
-# MacOS
+### MacOS
 
 - Ensure Google Cloud Platform's Application Default Credentials already configured
 
@@ -44,4 +46,4 @@ export DEPARTMENT="your-department"
 export ACCOUNT="your-account"
 
 python -m backfill.backfill_google_ads --start_date=YYYY-MM-DD --end_date=YYYY-MM-DD
-```
+``` 
