@@ -89,6 +89,27 @@ which python
 
 - `google-ads` decides the Google Ads API version (`31.0.0` uses API `v24`); upgrade it before Google sunsets that API version and re-check GAQL fields and error codes in the extract files
 
+### Upgrade google-ads manually
+
+- Check the Google Ads API sunset schedule and pick a `google-ads` release whose default API version is still supported
+
+- Update the pinned version and the comment above it in `requirements/base.in`, then compile and install
+```bash
+pip-compile requirements/base.in -o requirements/base.txt
+pip install -r requirements/base.txt
+```
+
+- Check the default API version bundled in the new SDK
+```bash
+python -c "from google.ads.googleads import client; print(client._DEFAULT_VERSION)"
+```
+
+- Check every error field and enum used in `etl/extract_campaign_insights.py` and `etl/extract_campaign_metadata.py` still exists in `ErrorCode`, `QuotaErrorEnum` and `InternalErrorEnum` of the new API version
+
+- Run each GAQL query of the extract files in Google Ads Query Builder or a test account before deploying
+
+- Add a row to the intervention log in `CLAUDE.md` with the old and new SDK and API versions
+
 - Install `pip-tools` with pip
 ```bash
 pip install pip-tools

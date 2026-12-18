@@ -17,6 +17,8 @@ google-cloud-secret-manager==2.29.0; python_version >= "3.9"
 pandas-gbq==0.35.0; python_version >= "3.9"
 
 # Google Ads
+# google-ads 31.0.0 defaults to Google Ads API v24
+# Upgrade manually before Google sunsets v24 then re-check GAQL fields and error codes in etl/extract_*.py
 google-ads==31.0.0; python_version >= "3.9"
 grpcio==1.81.1; python_version >= "3.9"
 
