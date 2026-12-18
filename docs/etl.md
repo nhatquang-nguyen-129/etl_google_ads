@@ -20,7 +20,7 @@
 
 - The extractor uses `search_stream` API for campaign insights to support large-scale data extraction via streaming batches
 
-- The extractor uses `search` API for campaign metadata
+- The extractor uses `search` API for campaign metadata and reads `customer.currency_code` into `currency` and `customer.time_zone` into `time_zone` in the same call, without an extra API request
 
 - The extractor converts extracted records into `pandas.DataFrame`
 
@@ -58,9 +58,9 @@
 
 - The transformer coerces every metric with `pd.to_numeric(errors="coerce")` and fills invalid or missing values with `0`, so one bad value does not stop the whole day
 
-- The transformer enforces numeric schema for `impressions` and `clicks` as `INT64`
+- The transformer rounds `impressions` and `clicks` then casts them to `INT64` so every monthly table has the same schema
 
-- The transformer converts cost into spend by rounding to the nearest integer and casting to `INT64`, then drops `cost`
+- The transformer converts cost into spend as `FLOAT64` without rounding, so currencies with decimals such as USD keep their fractional part, then drops `cost`
 
 - The transformer enforces floating-point schema for `conversions` and `conversion_value`
 

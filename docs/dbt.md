@@ -90,6 +90,14 @@ dbt --version
 
 - `int_campaign_insights` joins insights with metadata on `department`, `account`, `customer_id` and `campaign_id`, so the shared mart keeps campaign names of every account whichever job runs dbt
 
+- `stg_campaign_insights` passes `channel_type` (Search, Display, Performance Max, …) from raw insights to the mart so campaigns can be grouped by type
+
+- `stg_campaign_insights` casts every metric in both branches: `spend`, `conversions` and `conversion_value` as `FLOAT64`, `impressions` and `clicks` as `INT64`
+
+- `stg_campaign_metadata` assigns `currency` per customer with `max(currency) over (partition by department, account, customer_id)` and the mart places `currency` right after `spend`; never sum `spend` across different currencies
+
+- `stg_campaign_metadata` assigns `time_zone` per customer the same way and the mart places `time_zone` right after `year`, because `date` follows the time zone of each Google Ads account
+
 - `models/int` is the intermediate layer with the responsibility to combine staging models then join with dimensions and materialized as `ephemeral` with example:
 ```bash
 {{ config(
