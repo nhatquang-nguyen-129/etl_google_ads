@@ -1,7 +1,7 @@
 import os
 import sys
 from pathlib import Path
-ROOT_FOLDER_LOCATION = Path(__file__).resolve().parents[0]
+ROOT_FOLDER_LOCATION = Path(__file__).resolve().parents[1]
 sys.path.append(str(ROOT_FOLDER_LOCATION))
 
 import subprocess
@@ -9,33 +9,35 @@ import subprocess
 def dbt_google_ads(
     *,
     google_cloud_project: str,
-    select: str
-):
+    select: str,
+) -> None:
     """
     DBT Execution for Google Ads
     ---
     Principles:
-        1. Initialize dbt CLI execution environment
-        2. Construct dbt build command with model selection
-        3. Execute dbt build within project directory context
-        4. Capture subprocess execution status and surface failures
-        5. Finalize execution with success confirmation
+        1. Build dbt build command
+        2. Run command inside dbt folder
+        3. Stream dbt output to log
+        4. Raise on nonzero return code
+        5. Confirm successful dbt build
     ---
     Returns:
-        1. None:
+        None
     """
 
     cmd = [
         "dbt",
         "build",
-        "--profiles-dir", ".",
-        "--select", select,
-        "--no-write-json"
+        "--profiles-dir",
+        ".",
+        "--select",
+        select,
+        "--no-write-json",
     ]
 
     print(
-        f"🔄 [DBT] Executing dbt build for Google Ads "
-        f"{select} selector to Google Cloud Project "
+        "🔄 [DBT] Executing dbt build for Google Ads "
+        f"{select} selector to Google Cloud project "
         f"{google_cloud_project}..."
     )
 
@@ -48,7 +50,7 @@ def dbt_google_ads(
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
             text=True,
-            bufsize=1
+            bufsize=1,
         )
 
         for line in process.stdout:
@@ -61,22 +63,22 @@ def dbt_google_ads(
 
             raise RuntimeError(
                 "❌ [DBT] Failed to execute dbt build for Google Ads "
-                f"{select} selector to Google Cloud Project "
+                f"{select} selector to Google Cloud project "
                 f"{google_cloud_project} with return code "
                 f"{process.returncode}."
             )
 
         print(
-            f"✅ [DBT] Successfully executed dbt build for Google Ads "
-            f"{select} selector to Google Cloud Project "
+            "✅ [DBT] Successfully executed dbt build for Google Ads "
+            f"{select} selector to Google Cloud project "
             f"{google_cloud_project}."
         )
 
     except Exception as e:
-        
+
         raise RuntimeError(
             "❌ [DBT] Failed to execute dbt build for Google Ads "
-            f"{select} selector to Google Cloud Project "
+            f"{select} selector to Google Cloud project "
             f"{google_cloud_project} due to "
             f"{e}."
         ) from e

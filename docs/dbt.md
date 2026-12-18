@@ -6,9 +6,7 @@
 
 - Used **dbt** only for **SQL transformations** and all ETL processes are handled upstream
 
-- Join Google Ads campaign insights fact tables with campaign metadata dim table
-
-- Join Google Ads ad insights fact tables with campaign metadata/ad metadata/ad creative dim tables
+- Join Google Ads campaign insights fact tables with campaign metadata dim tables of every department and account
 
 - Define final analytical grain and manage model dependencies using `ref()`
 
@@ -88,7 +86,19 @@ dbt --version
 ) }}
 ```
 
-- `models/int` is the intermediate layer with the responsibilty to combine staging models then join with dimensions and materialized as `ephemeral` with example:
+- `stg_campaign_insights` unions every raw table `{COMPANY}_table_google_%_campaign_m{MM}{YYYY}` and `stg_campaign_metadata` unions every raw table `{COMPANY}_table_google_%_campaign_metadata`, both parse `department` and `account` from the table name
+
+- `int_campaign_insights` joins insights with metadata on `department`, `account`, `customer_id` and `campaign_id`, so the shared mart keeps campaign names of every account whichever job runs dbt
+
+- `stg_campaign_insights` passes `channel_type` (Search, Display, Performance Max, …) from raw insights to the mart so campaigns can be grouped by type
+
+- `stg_campaign_insights` casts every metric in both branches: `spend`, `conversions` and `conversion_value` as `FLOAT64`, `impressions` and `clicks` as `INT64`
+
+- `stg_campaign_metadata` assigns `currency` per customer with `max(currency) over (partition by department, account, customer_id)` and the mart places `currency` right after `spend`; never sum `spend` across different currencies
+
+- `stg_campaign_metadata` assigns `time_zone` per customer the same way and the mart places `time_zone` right after `year`, because `date` follows the time zone of each Google Ads account
+
+- `models/int` is the intermediate layer with the responsibility to combine staging models then join with dimensions and materialized as `ephemeral` with example:
 ```bash
 {{ config(
     materialized='ephemeral',
@@ -118,7 +128,7 @@ dbt --version
 
 ### Manual Deployment for Windows
 
-- Complie only with no execution
+- Compile only with no execution
 ```bash
 dbt compile
 ```
@@ -145,7 +155,7 @@ dbt build `
 
 ### Manual Deployment for MacOS
 
-- Complie only with no execution
+- Compile only with no execution
 ```bash
 dbt compile
 ```
@@ -176,6 +186,6 @@ dbt build \
 ```bash
 dbt_google_ads(
     google_cloud_project=PROJECT,
-    select="campaign",
+    select="tag:campaign",
 )
 ```

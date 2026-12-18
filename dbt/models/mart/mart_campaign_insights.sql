@@ -14,6 +14,7 @@ select
     date,
     month,
     year,
+    time_zone,
 
     department,
     account,
@@ -22,10 +23,12 @@ select
     campaign_id,
     campaign_name,
     campaign_status,
+    channel_type,
 
     impressions,
     clicks,
     spend,
+    currency,
     conversions,
     conversion_value,
 

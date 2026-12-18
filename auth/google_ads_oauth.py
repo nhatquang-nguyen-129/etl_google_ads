@@ -8,7 +8,9 @@ import json
 from google_auth_oauthlib.flow import InstalledAppFlow
 
 # Default Google Ads scopes
-SCOPES = ["https://www.googleapis.com/auth/adwords"]
+SCOPES = [
+    "https://www.googleapis.com/auth/adwords",
+]
 
 # Put your OAuth client secret desktop app location in auth folder
 GCP_OAUTH2_CLIENT_SECRET_FILE = Path(__file__).resolve().parent / "oauth2_desktop_client.json"
@@ -19,32 +21,32 @@ GOOGLE_ADS_MCC_DEVELOPER_TOKEN = "PUT-YOUR-GOOGLE-ADS-DEVELOPER-TOKEN-HERE"
 # Put your Google Ads MCC numbers only no dashes customer ID here
 GOOGLE_ADS_MCC_CUSTOMER_ID = "PUT-YOUR-GOOGLE-ADS-MCC-NUMBERS-WITH-NO-DASHES-HERE"
 
-def internal_bootstrap_oauth():
+def internal_bootstrap_oauth() -> dict:
     """
     Google Ads OAuth Bootstrap
     ---
     Principles:
-        1. Initialize OAuth2 flow using Desktop Client Secret configuration
-        2. Request user consent for Google Ads API scope
-        3. Generate offline access credentials with refresh_token
-        4. Construct Google Ads credential payload
-        5. Output secure credential payload
+        1. Load desktop OAuth client secret
+        2. Request consent for Ads scope
+        3. Obtain offline refresh token
+        4. Build Google Ads credential payload
+        5. Print payload for manual storage
     ---
     Returns:
         1. dict:
             Credential payload containing developer_token, client_id,
             client_secret, refresh_token, and login_customer_id
-    """    
-    
+    """
+
     flow = InstalledAppFlow.from_client_secrets_file(
         GCP_OAUTH2_CLIENT_SECRET_FILE,
-        scopes=SCOPES
+        scopes=SCOPES,
     )
 
     credentials = flow.run_local_server(
         port=0,
         prompt="consent",
-        access_type="offline"
+        access_type="offline",
     )
 
     payload = {
@@ -73,12 +75,12 @@ def internal_bootstrap_oauth():
     print("1. Copy the credential payload above")
     print("2. Store it securely with Secret Manager/Vault/Encrypted file")
     print("3. Use it to initialize GoogleAdsClient")
-    print("4. This OAuth bootstrap only needs to be run only ONCE")
+    print("4. This OAuth bootstrap only needs to be run ONCE")
 
     print("\n" + "=" * 64 + "\n")
 
     return payload
 
 if __name__ == "__main__":
-    
+
     internal_bootstrap_oauth()

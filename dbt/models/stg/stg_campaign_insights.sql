@@ -26,25 +26,26 @@
 
 {% if table_names | length == 0 %}
 
+select
+    cast(null as string)  as department,
+    cast(null as string)  as account,
 
-    select
-        cast(null as string)  as department,
-        cast(null as string)  as account,
+    cast(null as date)    as date,
+    cast(null as string)  as month,
+    cast(null as int64)   as year,
 
-        cast(null as string)  as customer_id,
-        cast(null as string)  as campaign_id,
+    cast(null as string)  as customer_id,
+    cast(null as string)  as campaign_id,
+    cast(null as string)  as channel_type,
 
-        cast(null as int64)   as impressions,
-        cast(null as int64)   as clicks,
-        cast(null as numeric) as spend,
-        
-        cast(null as int64)   as conversions,
-        cast(null as numeric) as conversion_value,
-        
-        cast(null as int64)   as year,
-        cast(null as string)  as month
+    cast(null as int64)   as impressions,
+    cast(null as int64)   as clicks,
+    cast(null as float64) as spend,
+    cast(null as float64) as conversions,
+    cast(null as float64) as conversion_value
 
-    where false
+from (select 1)
+where false
 
 {% else %}
 
@@ -60,12 +61,13 @@ select
     
     customer_id,
     campaign_id,
+    cast(channel_type as string) as channel_type,
 
-    impressions,
-    clicks,
-    spend,
-    conversions,
-    conversion_value
+    cast(impressions as int64) as impressions,
+    cast(clicks as int64) as clicks,
+    cast(spend as float64) as spend,
+    cast(conversions as float64) as conversions,
+    cast(conversion_value as float64) as conversion_value
 
 from `{{ target.project }}.{{ raw_schema }}.{{ table_name }}`
 {% if not loop.last %} union all {% endif %}

@@ -4,7 +4,7 @@
 
 - Generate a long-lived **refresh token** via **one-time OAuth login** via browser
 
-- Generate a reusable Google Ads credentials payload which only needs to be run only **ONCE**
+- Generate a reusable Google Ads credentials payload which only needs to be run **ONCE**
 
 - Use manual login with **Application Default Credentials** for local environment
 
@@ -34,12 +34,12 @@
 
 - Fill required Google Ads MCC Developer Token variable
 ```text
-GOOGLE_ADS_MCC_DEVELOPER_TOKEN = "PUT_YOUR_GOOGLE_ADS_MCC_DEVELOPER_TOKEN_HERE"
+GOOGLE_ADS_MCC_DEVELOPER_TOKEN = "PUT-YOUR-GOOGLE-ADS-DEVELOPER-TOKEN-HERE"
 ```
 
 - Fill required Google Ads MCC customer ID variable
 ```text
-GOOGLE_ADS_MCC_CUSTOMER_ID = "PUT_YOUR_GOOGLE_ADS_MCC_CUSTOMER_ID_HERE"
+GOOGLE_ADS_MCC_CUSTOMER_ID = "PUT-YOUR-GOOGLE-ADS-MCC-NUMBERS-WITH-NO-DASHES-HERE"
 ```
 
 - Run `google_ads_oauth.py` to get assembled single payload credentials
@@ -52,14 +52,14 @@ python auth/google_ads_oauth.py
 Successfully generated credential payload:
 {
   "developer_token": "EXAMPLE-DEVELOPER-TOKEN",
-  "client_id": "EAMPLE-CLIENT-ID.apps.googleusercontent.com",
+  "client_id": "EXAMPLE-CLIENT-ID.apps.googleusercontent.com",
   "client_secret": "EXAMPLE-CLIENT-SECRET",
   "refresh_token": "EXAMPLE_REFRESH_TOKEN_LONG_STRING",
   "login_customer_id": "1234567890"
 }
 ```
 
-- Copy the credential payload above then store it securely with `Secret Manager
+- Copy the credential payload above then store it securely with `Secret Manager`
 
 - Use the credential payload to initialize `GoogleAdsClient`
 
@@ -93,7 +93,7 @@ python auth/google_ads_oauth.py
 Successfully generated credential payload:
 {
   "developer_token": "EXAMPLE-DEVELOPER-TOKEN",
-  "client_id": "EAMPLE-CLIENT-ID.apps.googleusercontent.com",
+  "client_id": "EXAMPLE-CLIENT-ID.apps.googleusercontent.com",
   "client_secret": "EXAMPLE-CLIENT-SECRET",
   "refresh_token": "EXAMPLE_REFRESH_TOKEN_LONG_STRING",
   "login_customer_id": "1234567890"
@@ -123,7 +123,7 @@ gcloud --version
 gcloud auth login
 ```
 
-- Login and create **Application Default Credentials** (ADC) used by Google BigQueryAirflow/dbt/Terraform or any other Google Cloud client libraries
+- Login and create **Application Default Credentials** (ADC) used by Google BigQuery/Airflow/dbt/Terraform or any other Google Cloud client libraries
 ```bash
 gcloud auth application-default login
 ```
@@ -183,7 +183,7 @@ brew install --cask google-cloud-sdk
 gcloud --version
 ```
 
-- Login and create **Application Default Credentials** (ADC) used by Google BigQueryAirflow/dbt/Terraform or any other Google Cloud client libraries
+- Login and create **Application Default Credentials** (ADC) used by Google BigQuery/Airflow/dbt/Terraform or any other Google Cloud client libraries
 ```bash
 gcloud auth application-default login
 ```
@@ -219,7 +219,9 @@ gcloud auth application-default print-access-token
 
 - Enable **Cloud Run API** for container execution in the target Google Cloud project
 
-- Enable **Cloud Run API** for container execution in the target Google Cloud project
+- Enable **Google Ads API** for campaign data access in the target Google Cloud project
+
+- Enable **Secret Manager API** for customer ID and credentials access in the target Google Cloud project
 
 - Enable **Google BigQuery API** for data warehouse access in the target Google Cloud project
 
@@ -227,8 +229,10 @@ gcloud auth application-default print-access-token
 
 ### Enable Service Account
 
-- Create a dedicated Google Cloud Platform's **Service Account** for pipeline_recon_ads
+- Create a dedicated Google Cloud Platform's **Service Account** for etl-google-ads
 
 - Grant **Cloud Run Admin permissions** for required IAM Roles
 
 - Grant **BigQuery Data Editor** and **BigQuery Job User** for required IAM Roles
+
+- Grant **Secret Manager Secret Accessor** for required IAM Roles
