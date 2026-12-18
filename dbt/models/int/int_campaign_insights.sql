@@ -9,16 +9,19 @@ select
     date,
     month,
     year,
+    campaign.time_zone,
 
     insights.department,
     insights.account,    
     
     insights.customer_id,
     insights.campaign_id,
+    insights.channel_type,
     
     insights.impressions,
     insights.clicks,
     insights.spend,
+    campaign.currency,
     insights.conversions,
     insights.conversion_value,
 

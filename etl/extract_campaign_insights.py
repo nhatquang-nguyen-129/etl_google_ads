@@ -72,20 +72,23 @@ def extract_campaign_insights(
 
     batch_count = 0
 
-    _QUERY_CAMPAIGN_INSIGHTS = f"""
-        SELECT
-            segments.date,
-            customer.id,
-            campaign.id,
-            campaign.advertising_channel_type,
-            metrics.impressions,
-            metrics.clicks,
-            metrics.cost_micros,
-            metrics.conversions,
-            metrics.conversions_value
-        FROM campaign
-        WHERE segments.date BETWEEN '{start_date}' AND '{end_date}'
-    """
+    fields = [
+        "segments.date",
+        "customer.id",
+        "campaign.id",
+        "campaign.advertising_channel_type",
+        "metrics.impressions",
+        "metrics.clicks",
+        "metrics.cost_micros",
+        "metrics.conversions",
+        "metrics.conversions_value",
+    ]
+
+    query = (
+        f"SELECT {', '.join(fields)} "
+        "FROM campaign "
+        f"WHERE segments.date BETWEEN '{start_date}' AND '{end_date}'"
+    )
 
     try:
 
@@ -102,7 +105,7 @@ def extract_campaign_insights(
 
         request.customer_id = customer_id
 
-        request.query = _QUERY_CAMPAIGN_INSIGHTS
+        request.query = query
 
         stream = google_ads_service.search_stream(request=request)
 

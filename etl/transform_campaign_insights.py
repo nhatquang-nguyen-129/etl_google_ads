@@ -77,11 +77,12 @@ def transform_campaign_insights(
 
     df["campaign_id"] = df["campaign_id"].astype(str)
 
-    df["impressions"] = pd.to_numeric(df["impressions"], errors="coerce").fillna(0).astype("int64")
+    # Fix metric types so every monthly table has the same schema
+    df["impressions"] = pd.to_numeric(df["impressions"], errors="coerce").fillna(0).round().astype("int64")
 
-    df["clicks"] = pd.to_numeric(df["clicks"], errors="coerce").fillna(0).astype("int64")
+    df["clicks"] = pd.to_numeric(df["clicks"], errors="coerce").fillna(0).round().astype("int64")
 
-    df["spend"] = pd.to_numeric(df["cost"], errors="coerce").fillna(0).round().astype("int64")
+    df["spend"] = pd.to_numeric(df["cost"], errors="coerce").fillna(0).astype("float64")
 
     df["conversions"] = pd.to_numeric(df["conversions"], errors="coerce").fillna(0).astype("float64")
 

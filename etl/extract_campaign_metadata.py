@@ -81,15 +81,20 @@ def extract_campaign_metadata(
 
     campaign_ids_str = ", ".join(str(cid) for cid in campaign_ids)
 
-    _QUERY_CAMPAIGN_METADATA = f"""
-        SELECT
-            campaign.id,
-            campaign.name,
-            campaign.status,
-            customer.id
-        FROM campaign
-        WHERE campaign.id IN ({campaign_ids_str})
-    """
+    fields = [
+        "campaign.id",
+        "campaign.name",
+        "campaign.status",
+        "customer.id",
+        "customer.currency_code",
+        "customer.time_zone",
+    ]
+
+    query = (
+        f"SELECT {', '.join(fields)} "
+        "FROM campaign "
+        f"WHERE campaign.id IN ({campaign_ids_str})"
+    )
 
     try:
 
@@ -103,7 +108,7 @@ def extract_campaign_metadata(
 
         response = google_ads_service.search(
             customer_id=customer_id,
-            query=_QUERY_CAMPAIGN_METADATA,
+            query=query,
         )
 
         for row in response:
@@ -115,6 +120,8 @@ def extract_campaign_metadata(
                 "campaign_id": str(campaign.id),
                 "campaign_name": campaign.name,
                 "campaign_status": campaign.status.name,
+                "currency": row.customer.currency_code,
+                "time_zone": row.customer.time_zone,
             })
 
         df = pd.DataFrame(rows)

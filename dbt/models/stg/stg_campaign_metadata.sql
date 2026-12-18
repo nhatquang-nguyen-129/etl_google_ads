@@ -35,6 +35,8 @@ select
 
     cast(null as string) as campaign_name,
     cast(null as string) as campaign_status,
+    cast(null as string) as currency,
+    cast(null as string) as time_zone,
 
     cast(null as string) as platform,
     cast(null as string) as objective,
@@ -51,6 +53,20 @@ where false
 
 {% else %}
 
+select
+    * except (currency, time_zone),
+
+    -- Currency and time zone belong to the customer so every campaign of the customer gets them after one run
+    max(currency) over (
+        partition by department, account, customer_id
+    ) as currency,
+
+    max(time_zone) over (
+        partition by department, account, customer_id
+    ) as time_zone
+
+from (
+
 {% for table_name in table_names %}
 
 select
@@ -62,6 +78,8 @@ select
 
     cast(campaign_name as string) as campaign_name,
     cast(campaign_status as string) as campaign_status,
+    cast(currency as string) as currency,
+    cast(time_zone as string) as time_zone,
 
     cast(platform as string) as platform,
     cast(objective as string) as objective,
@@ -77,5 +95,7 @@ from `{{ target.project }}.{{ raw_schema }}.{{ table_name }}`
 {% if not loop.last %} union all {% endif %}
 
 {% endfor %}
+
+)
 
 {% endif %}

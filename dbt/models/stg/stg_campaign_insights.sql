@@ -36,10 +36,11 @@ select
 
     cast(null as string)  as customer_id,
     cast(null as string)  as campaign_id,
+    cast(null as string)  as channel_type,
 
     cast(null as int64)   as impressions,
     cast(null as int64)   as clicks,
-    cast(null as int64)   as spend,
+    cast(null as float64) as spend,
     cast(null as float64) as conversions,
     cast(null as float64) as conversion_value
 
@@ -60,12 +61,13 @@ select
     
     customer_id,
     campaign_id,
+    cast(channel_type as string) as channel_type,
 
-    impressions,
-    clicks,
-    spend,
-    conversions,
-    conversion_value
+    cast(impressions as int64) as impressions,
+    cast(clicks as int64) as clicks,
+    cast(spend as float64) as spend,
+    cast(conversions as float64) as conversions,
+    cast(conversion_value as float64) as conversion_value
 
 from `{{ target.project }}.{{ raw_schema }}.{{ table_name }}`
 {% if not loop.last %} union all {% endif %}
